@@ -637,7 +637,7 @@ body {
   position: relative;
   overflow: hidden;
   padding: var(--cb-section-y) 0 calc(var(--cb-section-y) + 1.5rem);
-  background: #13512B;
+  background: var(--hijau);
 }
 
 .cb-intro::before {
