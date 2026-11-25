@@ -9,10 +9,13 @@
   <link rel="icon" type="image/jpeg" href="Assets/img/Logo.jpg">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital, wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body class="cb-landing">
 
@@ -346,63 +349,74 @@
 <section class="cb-activities" id="kegiatan">
   <div class="container">
     <p class="cb-label">Good things happen close to home</p>
-    <h2 class="cb-section-title">Find Community Activities</h2>
+    <h2 class="cb-section-title">Find Community Spaces</h2>
     <p class="cb-activities-lead">
-      Temukan kegiatan komunitas, ruang publik, dan kegiatan lingkungan terdekat dari lokasi Anda.
+      Jelajahi taman dan ruang publik nyata berdasarkan kota. Lokasi di peta bukan jadwal kegiatan.
     </p>
 
     <div class="row g-4 align-items-stretch mt-2">
       <div class="col-12 col-lg-4">
-        <div class="cb-filter-panel">
-          <p class="cb-filter-label">My Location</p>
+        <form class="cb-filter-panel" id="communityFilters">
+          <p class="cb-filter-label">Jelajahi lokasi</p>
 
-          <label for="location" class="form-label cb-field-label">Lokasi</label>
+          <label for="location" class="form-label cb-field-label">Kota</label>
           <select class="form-select cb-select" id="location">
-            <option selected>Bandung, Jawa Barat</option>
-            <option>Jakarta, DKI Jakarta</option>
-            <option>Surabaya, Jawa Timur</option>
-            <option>Yogyakarta, DI Yogyakarta</option>
+            <option value="bandung" selected>Bandung, Jawa Barat</option>
+            <option value="jakarta">Jakarta, DKI Jakarta</option>
+            <option value="surabaya">Surabaya, Jawa Timur</option>
+            <option value="yogyakarta">Yogyakarta, DI Yogyakarta</option>
           </select>
 
-          <label for="activitySearch" class="form-label cb-field-label">Cari kegiatan</label>
+          <label for="locationSearch" class="form-label cb-field-label">Cari ruang publik</label>
           <div class="cb-search-field">
             <i class="bi bi-search" aria-hidden="true"></i>
-            <input type="search" class="form-control cb-search-input" id="activitySearch"
-                   placeholder="Search activities...">
+            <input type="search" class="form-control cb-search-input" id="locationSearch"
+                   placeholder="Cari nama taman atau kota...">
           </div>
 
-          <button type="button" class="btn cb-btn cb-btn-forest w-100">
-            Search <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          <button type="submit" class="btn cb-btn cb-btn-forest w-100">
+            Cari lokasi <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </button>
 
-          <p class="cb-filter-hint">Atau cari berdasarkan tema:</p>
-          <div class="d-flex flex-wrap gap-2">
-            <a href="#" class="cb-tag">Ruang publik</a>
-            <a href="#" class="cb-tag">Lingkungan</a>
-          </div>
-        </div>
+          <p class="cb-filter-hint mb-0">
+            Titik lokasi bersumber dari OpenStreetMap. Periksa sumber untuk detail tempat;
+            peta ini tidak menampilkan jadwal acara.
+          </p>
+        </form>
       </div>
 
       <div class="col-12 col-lg-8">
-        <!-- Ganti placeholder peta ini dengan embed peta asli (mis. Google Maps / Leaflet). -->
-        <div class="cb-map">
-          <span class="cb-map-label">Bandung</span>
-          <span class="cb-map-pin cb-map-pin-1" aria-hidden="true"><i class="bi bi-geo-alt-fill"></i></span>
-          <span class="cb-map-pin cb-map-pin-2" aria-hidden="true"><i class="bi bi-geo-alt-fill"></i></span>
-          <span class="cb-map-pin cb-map-pin-3" aria-hidden="true"><i class="bi bi-geo-alt-fill"></i></span>
+      <div class="cb-map" style="position: relative; height: 480px;">
+        <div id="cb-leaflet-map" style="position: absolute; inset: 0; border-radius: inherit;"></div>
 
-          <article class="cb-activity-card">
-            <div class="cb-activity-thumb" aria-hidden="true"></div>
-            <div>
-              <h3 class="cb-activity-title">Berkebun bersama warga</h3>
-              <p class="cb-activity-meta">Aksi lingkungan · Bandung</p>
-            </div>
-          </article>
-        </div>
+        <article class="cb-activity-card" style="position: absolute; z-index: 1000; bottom: 16px; left: 16px;">
+          <div class="cb-activity-thumb" aria-hidden="true"></div>
+          <div>
+            <h3 class="cb-activity-title">Berkebun bersama warga</h3>
+            <p class="cb-activity-meta">Aksi lingkungan · Bandung</p>
+          </div>
+        </article>
       </div>
     </div>
-  </div>
-</section>
+
+    <script>
+      const cbMap = L.map('cb-leaflet-map').setView([-6.9175, 107.6191], 13);
+
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(cbMap);
+
+      const pins = [
+        { lat: -6.9147, lng: 107.6098, title: 'Berkebun bersama warga' },
+        { lat: -6.9030, lng: 107.6250, title: 'Bersih sungai' },
+        { lat: -6.9270, lng: 107.6350, title: 'Tanam pohon di taman kota' }
+      ];
+
+      pins.forEach(p => {
+        L.marker([p.lat, p.lng]).addTo(cbMap).bindPopup(p.title);
+      });
+    </script>
 
 <!-- ===== Partner categories ===== -->
 <section class="cb-partners">
@@ -573,7 +587,7 @@
 <!-- ===== Waste value calculator popup ===== -->
 <div class="modal fade cb-calc-modal" id="wasteCalcModal" tabindex="-1"
      aria-labelledby="wasteCalcModalLabel" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
     <div class="modal-content">
       <div class="modal-header">
         <div>
@@ -585,17 +599,65 @@
       <div class="modal-body">
         <p class="cb-calculator-rate">
           <i class="bi bi-info-circle" aria-hidden="true"></i>
-          Tarif simulasi: <strong>Rp 2.000/kg</strong>
+          Tarif simulasi (sama untuk semua jenis): <strong>Rp 2.000/kg</strong>
         </p>
         <form class="cb-calculator-card" id="wasteCalcForm" novalidate>
+          <fieldset class="cb-waste-type-fieldset">
+            <legend class="form-label cb-field-label">Jenis sampah</legend>
+            <div class="cb-waste-type-grid">
+              <div class="cb-waste-type-option">
+                <input class="visually-hidden" type="radio" id="wasteTypeOrganic" name="wasteType"
+                       value="organik" data-label="Organik" aria-describedby="wasteTypeHelp wasteCalcError" required>
+                <label for="wasteTypeOrganic">
+                  <i class="bi bi-tree-fill" aria-hidden="true"></i>
+                  <span>Organik</span>
+                </label>
+              </div>
+              <div class="cb-waste-type-option">
+                <input class="visually-hidden" type="radio" id="wasteTypeInorganic" name="wasteType"
+                       value="anorganik" data-label="Anorganik" aria-describedby="wasteTypeHelp wasteCalcError" required>
+                <label for="wasteTypeInorganic">
+                  <i class="bi bi-recycle" aria-hidden="true"></i>
+                  <span>Anorganik</span>
+                </label>
+              </div>
+              <div class="cb-waste-type-option">
+                <input class="visually-hidden" type="radio" id="wasteTypeB3" name="wasteType"
+                       value="b3" data-label="B3" aria-describedby="wasteTypeHelp wasteCalcError" required>
+                <label for="wasteTypeB3">
+                  <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+                  <span>B3</span>
+                </label>
+              </div>
+            </div>
+            <small class="cb-calc-help" id="wasteTypeHelp">Pilih Organik, Anorganik, atau B3 (Bahan Berbahaya dan Beracun).</small>
+          </fieldset>
+
+          <label for="wasteQuantity" class="form-label cb-field-label">Jumlah sampah</label>
+          <div class="cb-calc-input">
+            <input type="number" class="form-control" id="wasteQuantity" name="quantity"
+                   min="1" step="1" inputmode="numeric" placeholder="Contoh: 10"
+                   aria-describedby="wasteQuantityHelp wasteCalcError" required>
+            <span>item</span>
+          </div>
+          <small class="cb-calc-help" id="wasteQuantityHelp">Masukkan berapa banyak sampah yang ditemukan.</small>
+
           <label for="wasteWeight" class="form-label cb-field-label">Berat sampah</label>
           <div class="cb-calc-input">
+            <button type="button" class="cb-calc-stepper" id="wasteWeightDecrease"
+                    aria-label="Kurangi berat 0,5 kilogram" title="Kurangi 0,5 kg">
+              <i class="bi bi-dash" aria-hidden="true"></i>
+            </button>
             <input type="number" class="form-control" id="wasteWeight" name="weight"
                    min="0.01" step="0.01" inputmode="decimal" placeholder="Contoh: 2.5"
                    aria-describedby="wasteWeightHelp wasteCalcError" required>
+            <button type="button" class="cb-calc-stepper" id="wasteWeightIncrease"
+                    aria-label="Tambah berat 0,5 kilogram" title="Tambah 0,5 kg">
+              <i class="bi bi-plus" aria-hidden="true"></i>
+            </button>
             <span>kg</span>
           </div>
-          <small class="cb-calc-help" id="wasteWeightHelp">Masukkan berat dalam kilogram.</small>
+          <small class="cb-calc-help" id="wasteWeightHelp">Masukkan berat total dalam kilogram, atau gunakan tombol +/− untuk menambah atau mengurangi 0,5 kg.</small>
           <p class="cb-calculator-error d-none" id="wasteCalcError" role="alert"></p>
 
           <button type="submit" class="btn cb-btn cb-btn-forest w-100">
@@ -604,12 +666,15 @@
 
           <div class="cb-calculator-result" aria-live="polite">
             <span>Estimasi nilai ekonomis</span>
-            <output id="wasteCalcValue" for="wasteWeight">—</output>
-            <p id="wasteCalcNote">Masukkan berat untuk mulai menghitung.</p>
+            <output id="wasteCalcValue" for="wasteQuantity wasteWeight">—</output>
+            <p id="wasteCalcNote">Pilih jenis, masukkan jumlah sampah, lalu berat totalnya.</p>
           </div>
+          <p class="cb-calc-safety-note d-none" id="wasteB3Note" role="note">
+            Sampah B3 perlu diserahkan kepada pengelola berwenang. Nilai di atas hanya simulasi.
+          </p>
         </form>
         <p class="cb-calculator-disclaimer">
-          Nilai ini hanya simulasi menggunakan tarif tetap Rp 2.000/kg. Harga sebenarnya dapat berbeda menurut jenis sampah dan kebijakan bank sampah.
+          Nilai ini hanya simulasi menggunakan tarif tetap Rp 2.000/kg untuk semua kategori. Harga sebenarnya dapat berbeda menurut jenis sampah dan kebijakan bank sampah.
         </p>
       </div>
     </div>
@@ -667,5 +732,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="JavaScript/script.js"></script>
 <script src="JavaScript/waste-calculator.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="JavaScript/community-map.js"></script>
 </body>
 </html>
