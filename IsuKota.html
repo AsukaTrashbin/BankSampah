@@ -1,15 +1,26 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Isu Kota CityBin — kenali isu ruang hijau, transportasi, hunian, dan lingkungan di sekitar Anda, lalu mulai langkah bersama untuk kota yang inklusif, aman, tangguh, dan berkelanjutan (SDG 11).">
+  <title>Isu Kota — CityBin</title>
+
+  <link rel="icon" type="image/jpeg" href="Assets/img/Logo.jpg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <!-- ===== Navbar ===== -->
+<body class="cb-isu">
+
+<!-- ===== Navbar ===== -->
 <nav class="navbar navbar-expand-lg cb-navbar" id="home">
   <div class="container">
-    <a class="cb-brand" href="#home">
+    <a class="cb-brand" href="index.html">
       <span class="cb-logo" aria-hidden="true">
         <img src="Assets/img/Logo.jpg" alt="Logo" width="50">
       </span>
@@ -24,31 +35,432 @@
 
     <div class="collapse navbar-collapse" id="cbNav">
       <ul class="navbar-nav cb-nav ms-auto align-items-lg-center">
-        <li class="nav-item">
-          <a class="nav-link active" href="Home.html" aria-current="page">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="IsuKota.html">Isu Kota</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="Komunitas.html">Rancangan</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="Kegiatan.html">Kegiatan</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="SetorSampah.html">Setor Sampah</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#feedback">Feedback</a>
-        </li>
-        <li class="nav-item">
-          <a class="cb-login" href="login.html">Login</a>
-        </li>
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="IsuKota.html" aria-current="page">Isu Kota</a></li>
+        <li class="nav-item"><a class="nav-link" href="Komunitas.html">Komunitas</a></li>
+        <li class="nav-item"><a class="nav-link" href="Kegiatan.html">Kegiatan</a></li>
+        <li class="nav-item"><a class="nav-link" href="SetorSampah.html">Setor Sampah</a></li>
+        <li class="nav-item"><a class="cb-login" href="login.html">Login</a></li>
       </ul>
     </div>
   </div>
 </nav>
 
+<main>
+
+<!-- ===== Hero ===== -->
+<header class="ik-hero">
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="ik-breadcrumb">
+        <li><a href="index.html">Beranda</a></li>
+        <li aria-current="page">Isu Kota</li>
+      </ol>
+    </nav>
+    <p class="ik-kicker">City Issues · SDG 11</p>
+    <h1 class="ik-hero-title">Same city.<br>A better future.</h1>
+    <p class="ik-hero-lead">
+      Pahami tantangan di sekitar Anda dan temukan langkah bersama untuk kota yang lebih
+      inklusif, aman, tangguh, dan berkelanjutan.
+    </p>
+    <div class="d-flex flex-wrap gap-3">
+      <a href="#isu" class="btn ik-btn ik-btn-dark">Telusuri Isu</a>
+      <a href="#sampaikan" class="btn ik-btn ik-btn-ghost">Sampaikan Isu</a>
+    </div>
+    <p class="ik-hero-note">Konsep rancangan · Contoh isu dan lokasi bersifat ilustratif</p>
+  </div>
+</header>
+
+<!-- ===== Values ===== -->
+<section class="ik-values" aria-label="Nilai kota">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-12 col-md-4">
+        <h2 class="ik-value-title">Inclusive</h2>
+        <p class="ik-value-text">Ruang kota untuk semua</p>
+      </div>
+      <div class="col-12 col-md-4">
+        <h2 class="ik-value-title">Safe</h2>
+        <p class="ik-value-text">Perjalanan dan lingkungan yang aman</p>
+      </div>
+      <div class="col-12 col-md-4">
+        <h2 class="ik-value-title">Resilient</h2>
+        <p class="ik-value-text">Komunitas siap menghadapi bencana</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== A different future ===== -->
+<section class="ik-future" id="masa-depan">
+  <div class="container">
+    <p class="ik-label">A different future</p>
+    <h2 class="ik-title">Same neighborhood. Different choices.</h2>
+    <p class="ik-lead">
+      Dibiarkan, masalah terus berulang. Dipahami bersama, tantangan dapat menjadi awal perubahan.
+    </p>
+
+    <figure class="ik-video">
+      <img src="Assets/img/Foto lingkungan kota.png"
+          alt="Warga berjalan dan berkumpul di taman kota dengan air mancur di latar belakang"
+          loading="lazy">
+      <button type="button" class="ik-play" aria-label="Putar video ilustrasi (belum tersedia)" disabled>
+        <i class="bi bi-play-fill" aria-hidden="true"></i>
+      </button>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== Better for everyone ===== -->
+<section class="ik-benefit">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-12 col-lg-6">
+        <span class="ik-badge">Better for everyone</span>
+        <h2 class="ik-title">Small changes.<br>Shared benefits.</h2>
+        <p class="ik-lead">
+          Ruang kota yang dirawat bersama mendukung aktivitas sehari-hari, menjaga keselamatan,
+          dan memperkuat hubungan antarwarga.
+        </p>
+        <dl class="ik-points">
+          <div>
+            <dt>Akses lebih setara</dt>
+            <dd>Ruang nyaman bagi anak, lansia, dan penyandang disabilitas.</dd>
+          </div>
+          <div>
+            <dt>Lingkungan lebih sehat</dt>
+            <dd>Ruang hijau serta pengelolaan sampah yang baik.</dd>
+          </div>
+          <div>
+            <dt>Komunitas lebih tangguh</dt>
+            <dd>Warga saling mengenal dan siap menghadapi risiko.</dd>
+          </div>
+        </dl>
+      </div>
+      <div class="col-12 col-lg-6">
+        <img class="ik-photo ik-photo-benefit" src="Assets/img/placeholder foto aktivitas warga di ruang publik.png"
+             alt="Taman kota dengan gedung tinggi di latar belakang" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Sidewalk ===== -->
+<section class="ik-walk">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-12 col-lg-6 order-2 order-lg-1">
+        <img class="ik-photo ik-photo-walk" src="Assets/img/Placeholder trotoar dan akses ruang publik.png"
+             alt="Trotoar lebar dengan pohon peneduh di sisi jalan" loading="lazy">
+      </div>
+      <div class="col-12 col-lg-6 order-1 order-lg-2">
+        <p class="ik-label ik-label-dark">Learn together</p>
+        <h2 class="ik-title">Trotoar yang nyaman untuk setiap langkah.</h2>
+        <p class="ik-lead">
+          Contoh isu: jalur pejalan kaki terhalang dan belum ramah bagi pengguna kursi roda.
+        </p>
+        <dl class="ik-points">
+          <div>
+            <dt>Amati bersama</dt>
+            <dd>Catat hambatan akses di sekitar rumah dan fasilitas umum.</dd>
+          </div>
+          <div>
+            <dt>Dengarkan kebutuhan</dt>
+            <dd>Ajak pengguna jalan dengan pengalaman yang berbeda.</dd>
+          </div>
+          <div>
+            <dt>Usulkan perbaikan</dt>
+            <dd>Rangkai masukan menjadi ide rancangan kolaboratif.</dd>
+          </div>
+        </dl>
+        <a href="Komunitas.html" class="btn ik-btn ik-btn-dark">Lihat ide rancangan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== What to look for ===== -->
+<section class="ik-issues" id="isu">
+  <div class="container">
+    <p class="ik-label ik-label-dark">What to look for</p>
+    <h2 class="ik-title">Isu apa yang bisa Anda kenali?</h2>
+    <p class="ik-lead">
+      Mulai dari hal yang Anda temui setiap hari. Satu lingkungan dapat memiliki beberapa kebutuhan sekaligus.
+    </p>
+
+    <div class="row g-4 mt-1">
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="ik-issue-card">
+          <p class="ik-issue-tag">11.7 · Public Space</p>
+          <h3 class="ik-issue-title">Ruang hijau untuk semua</h3>
+          <p class="ik-issue-text">Akses taman, tempat bermain, dan ruang bersama yang aman bagi setiap usia.</p>
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="ik-issue-card">
+          <p class="ik-issue-tag">11.2 · Sustainable Transport</p>
+          <h3 class="ik-issue-title">Perjalanan yang lebih aman</h3>
+          <p class="ik-issue-text">Jalur pejalan kaki, akses angkutan umum, dan mobilitas ramah disabilitas.</p>
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="ik-issue-card">
+          <p class="ik-issue-tag">11.1 · Adequate Housing</p>
+          <h3 class="ik-issue-title">Permukiman yang layak</h3>
+          <p class="ik-issue-text">Hunian aman, layanan dasar, dan lingkungan yang sehat.</p>
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="ik-issue-card">
+          <p class="ik-issue-tag">11.6 · Urban Environment</p>
+          <h3 class="ik-issue-title">Lingkungan kota lebih bersih</h3>
+          <p class="ik-issue-text">Pemilahan sampah dan kualitas udara dalam aktivitas perkotaan.</p>
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="ik-issue-card">
+          <p class="ik-issue-tag">11.5 · Disaster Resilience</p>
+          <h3 class="ik-issue-title">Kesiapsiagaan lingkungan</h3>
+          <p class="ik-issue-text">Kenali jalur evakuasi dan risiko bencana bersama komunitas.</p>
+        </article>
+      </div>
+      <div class="col-12 col-md-6 col-lg-4">
+        <article class="ik-issue-card">
+          <p class="ik-issue-tag">11.4 · Cultural Heritage</p>
+          <h3 class="ik-issue-title">Warisan kota tetap hidup</h3>
+          <p class="ik-issue-text">Rawat ruang bersejarah dan budaya lokal warga.</p>
+        </article>
+      </div>
+    </div>
+
+    <p class="ik-note">Ragu memulai dari mana? Diskusikan temuan Anda bersama komunitas setempat.</p>
+  </div>
+</section>
+
+<!-- ===== Near you ===== -->
+<section class="ik-near" id="sekitar">
+  <div class="container">
+    <p class="ik-label ik-label-dark">Near you</p>
+    <h2 class="ik-title">Kenali lingkungan Anda.</h2>
+    <p class="ik-lead">Jelajahi kawasan yang ingin Anda amati, lalu bagikan kebutuhan yang Anda temukan.</p>
+
+    <div class="row g-4 mt-1">
+      <div class="col-12 col-lg-4">
+        <form class="ik-panel" id="ikLocationForm" novalidate>
+          <p class="ik-panel-title">Lokasi pengamatan</p>
+          <label for="ikSearch" class="visually-hidden">Kelurahan atau kawasan</label>
+          <div class="ik-input-icon">
+            <i class="bi bi-geo-alt" aria-hidden="true"></i>
+            <input type="search" id="ikSearch" class="ik-input" list="ikPlaces"
+                   placeholder="Ketik kelurahan atau kawasan" autocomplete="off">
+            <datalist id="ikPlaces"></datalist>
+          </div>
+          <button type="button" id="ikLocate" class="btn ik-btn ik-btn-green">
+            Gunakan lokasi saya <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </button>
+          <p class="ik-panel-hint" id="ikStatus" role="status" aria-live="polite">
+            Tentukan kawasan untuk memulai pengamatan lingkungan.
+          </p>
+        </form>
+      </div>
+
+      <div class="col-12 col-lg-8">
+        <div class="ik-map-wrap">
+          <div id="ikMap" class="ik-map" role="region" aria-label="Peta ruang publik di sekitar Anda"></div>
+          <a class="ik-map-card" id="ikMapCard" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            <span class="ik-map-card-icon" aria-hidden="true"><i class="bi bi-tree-fill"></i></span>
+            <span class="ik-map-card-body">
+              <strong id="ikCardName">—</strong>
+              <small id="ikCardMeta">—</small>
+            </span>
+            <i class="bi bi-arrow-right ik-map-card-arrow" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form laporan isu -->
+    <form class="ik-report" id="sampaikan" novalidate>
+      <h3 class="ik-report-title">Ada isu di lingkungan Anda?</h3>
+      <p class="ik-report-lead">Ceritakan kebutuhan lingkungan tanpa membagikan data pribadi orang lain.</p>
+
+      <div class="row g-4">
+        <div class="col-12 col-md-4">
+          <label for="ikTopic" class="ik-field-label"><i class="bi bi-tag" aria-hidden="true"></i> Topik</label>
+          <select id="ikTopic" class="ik-input ik-select" required>
+            <option value="" selected disabled>Pilih topik isu</option>
+            <option>Ruang hijau &amp; taman</option>
+            <option>Trotoar &amp; transportasi</option>
+            <option>Permukiman &amp; hunian</option>
+            <option>Sampah &amp; kebersihan</option>
+            <option>Kesiapsiagaan bencana</option>
+            <option>Warisan budaya</option>
+          </select>
+        </div>
+        <div class="col-12 col-md-4">
+          <label for="ikPlace" class="ik-field-label"><i class="bi bi-geo-alt" aria-hidden="true"></i> Lokasi</label>
+          <input id="ikPlace" type="text" class="ik-input" maxlength="80"
+                 placeholder="Ketik kelurahan atau kawasan" required>
+        </div>
+        <div class="col-12 col-md-4">
+          <label for="ikSummary" class="ik-field-label"><i class="bi bi-pencil" aria-hidden="true"></i> Ringkasan</label>
+          <input id="ikSummary" type="text" class="ik-input" maxlength="160"
+                 placeholder="Tuliskan masalah yang Anda amati" required>
+        </div>
+      </div>
+
+      <div id="ikReportAlert" class="ik-alert" role="alert" hidden></div>
+      <button type="submit" class="btn ik-btn ik-btn-dark mt-4">Sampaikan isu</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== Collaboration ===== -->
+<section class="ik-collab">
+  <div class="container">
+    <p class="ik-label ik-label-light">Collaboration</p>
+    <h2 class="ik-title ik-title-light">Perubahan kota membutuhkan banyak peran.</h2>
+    <p class="ik-lead ik-lead-light">Kategori pihak yang dapat berkolaborasi dalam konsep CityBin, bukan daftar mitra resmi.</p>
+
+    <div class="row g-3 mt-2">
+      <div class="col-6 col-lg-3"><div class="ik-pill">Warga</div></div>
+      <div class="col-6 col-lg-3"><div class="ik-pill">Komunitas</div></div>
+      <div class="col-6 col-lg-3"><div class="ik-pill">Pemerintah lokal</div></div>
+      <div class="col-6 col-lg-3"><div class="ik-pill">Sekolah &amp; akademisi</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="ik-faq" id="faq">
+  <div class="container">
+    <p class="ik-label ik-label-dark">FAQ</p>
+    <h2 class="ik-title">Frequently Asked Questions</h2>
+    <p class="ik-lead">Kenali tujuan halaman Isu Kota sebelum mulai berpartisipasi.</p>
+
+    <div class="accordion cb-accordion ik-accordion mt-4" id="ikFaq">
+      <div class="accordion-item">
+        <h3 class="accordion-header" id="ikFaqH1">
+          <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#ikFaqC1" aria-expanded="true" aria-controls="ikFaqC1">
+            Apa kaitannya dengan SDG 11?
+          </button>
+        </h3>
+        <div id="ikFaqC1" class="accordion-collapse collapse show" aria-labelledby="ikFaqH1" data-bs-parent="#ikFaq">
+          <div class="accordion-body">
+            Isu Kota mengangkat kebutuhan kota dan permukiman yang inklusif, aman, tangguh, dan berkelanjutan,
+            dari mobilitas hingga ruang publik.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h3 class="accordion-header" id="ikFaqH2">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#ikFaqC2" aria-expanded="false" aria-controls="ikFaqC2">
+            Apakah saya harus bergabung dengan komunitas?
+          </button>
+        </h3>
+        <div id="ikFaqC2" class="accordion-collapse collapse" aria-labelledby="ikFaqH2" data-bs-parent="#ikFaq">
+          <div class="accordion-body">
+            Anda dapat mulai dengan mengamati lingkungan. Komunitas menjadi ruang untuk berdiskusi dan
+            mengembangkan langkah bersama.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h3 class="accordion-header" id="ikFaqH3">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#ikFaqC3" aria-expanded="false" aria-controls="ikFaqC3">
+            Apa yang sebaiknya saya ceritakan?
+          </button>
+        </h3>
+        <div id="ikFaqC3" class="accordion-collapse collapse" aria-labelledby="ikFaqH3" data-bs-parent="#ikFaq">
+          <div class="accordion-body">
+            Jelaskan masalah, lokasi umum, dan kebutuhan warga. Hindari nama, wajah, atau informasi pribadi
+            tanpa persetujuan.
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <h3 class="accordion-header" id="ikFaqH4">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                  data-bs-target="#ikFaqC4" aria-expanded="false" aria-controls="ikFaqC4">
+            Apakah usulan pasti langsung diwujudkan?
+          </button>
+        </h3>
+        <div id="ikFaqC4" class="accordion-collapse collapse" aria-labelledby="ikFaqH4" data-bs-parent="#ikFaq">
+          <div class="accordion-body">
+            Tidak. Usulan membutuhkan diskusi, peninjauan, dan kolaborasi pihak terkait. Halaman ini merupakan
+            konsep rancangan.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Closing CTA ===== -->
+<section class="ik-cta">
+  <div class="container">
+    <h2 class="ik-cta-title">Jangan hanya melihat.<br>Mulai perubahan bersama.</h2>
+    <p class="ik-lead">Kenali satu isu hari ini dan temukan langkah yang bisa Anda lakukan bersama warga.</p>
+    <div class="d-flex flex-wrap gap-3">
+      <a href="#sampaikan" class="btn ik-btn ik-btn-dark">Sampaikan isu</a>
+      <a href="Komunitas.html" class="btn ik-btn ik-btn-outline-dark">Find Your Community</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="cb-site-footer w-100">
+  <div class="container-fluid px-4 px-lg-5 py-5">
+    <div class="row g-4 g-lg-5">
+      <div class="col-12 col-md-6 col-xl-4">
+        <a class="cb-brand cb-brand-footer" href="index.html">CityBin</a>
+        <p class="cb-footer-text">
+          Konsep rancangan SDG 11: Sustainable Cities and Communities. Kami percaya kota yang lebih
+          baik dimulai dari partisipasi warga.
+        </p>
+        <a href="Kegiatan.html" class="btn cb-btn cb-btn-white">Find Activities</a>
+      </div>
+
+      <div class="col-6 col-md-3 col-xl-2 offset-xl-2">
+        <h2 class="cb-footer-heading">City Issues</h2>
+        <ul class="cb-footer-links">
+          <li><a href="#isu">Public Space</a></li>
+          <li><a href="#isu">Transport</a></li>
+          <li><a href="#isu">Settlement</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-3 col-xl-2">
+        <h2 class="cb-footer-heading">Community</h2>
+        <ul class="cb-footer-links">
+          <li><a href="Kegiatan.html">Activities</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="Komunitas.html">Design</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cb-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mt-5 pt-4">
+      <p class="mb-0">© 2026 Konsep SDG 11. All rights reserved.</p>
+      <div class="cb-footer-legal d-flex gap-4">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="JavaScript/script.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="JavaScript/isu-kota.js"></script>
 </body>
 </html>
