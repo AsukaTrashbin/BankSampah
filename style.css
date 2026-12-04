@@ -424,11 +424,6 @@ body {
   --cb-shadow-card: 0 12px 28px rgba(20, 48, 31, 0.16);
 }
 
-.cb-landing {
-  background-image: url("../Assets/img/bglanding.jpg");
-  color: var(--cb-body-ink);
-}
-
 .cb-landing section[id] {
   scroll-margin-top: 5rem;
 }
@@ -717,18 +712,9 @@ body {
 .cb-video-media {
   position: absolute;
   inset: 0;
-  /* Gradient placeholder video — ganti dengan poster/frame video asli. */
-  background-image:
-    radial-gradient(circle at 22% 28%, rgba(255, 255, 255, 0.35), transparent 42%),
-    radial-gradient(circle at 74% 62%, rgba(60, 120, 66, 0.55), transparent 50%),
-    linear-gradient(120deg, #22452f 0%, #4f7a49 46%, #b69a5d 100%);
-}
-
-.cb-video-media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 38%, rgba(5, 14, 10, 0.66) 100%);
+  background-image: url("Assets/img/Footage.png");
+  background-size: cover;
+  background-position: center;
 }
 
 .cb-play {
@@ -923,21 +909,15 @@ body {
 
 /* Gradient placeholders — ganti dengan foto asli. */
 .cb-learn-media.cb-ph-park {
-  background-image:
-    radial-gradient(circle at 30% 35%, rgba(255, 255, 255, 0.35), transparent 45%),
-    linear-gradient(140deg, #33593a 0%, #6c9459 48%, #b9c98c 100%);
+  background-image: url("Assets/img/Public Space photograph.png");
 }
 
 .cb-learn-media.cb-ph-street {
-  background-image:
-    radial-gradient(circle at 70% 20%, rgba(255, 255, 255, 0.4), transparent 40%),
-    linear-gradient(140deg, #3c5d63 0%, #7d9a91 50%, #c8c3a0 100%);
+  background-image: url("Assets/img/Transport photograph.png");
 }
 
 .cb-learn-media.cb-ph-home {
-  background-image:
-    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.32), transparent 42%),
-    linear-gradient(140deg, #3f6444 0%, #789467 45%, #d3b784 100%);
+  background-image: url("Assets/img/Settlement photograph.png");
 }
 
 .cb-learn-body {
@@ -2395,7 +2375,8 @@ html {
 .cb-isu section[id] { scroll-margin-top: 5rem; }
 .cb-isu main { display: block; }
 
-/* Tipografi bersama */
+/*.ik=IsuKota*/
+
 .ik-label {
   margin: 0 0 0.9rem;
   color: var(--cb-heading-ink);
@@ -2719,4 +2700,258 @@ html {
 @media (max-width: 991.98px) {
   .ik-map { min-height: 320px; }
   .ik-walk { clip-path: polygon(0 1.25rem, 100% 0, 100% calc(100% - 1.25rem), 0 100%); }
+}
+
+/* =====================================================================
+   Komunitas = kt
+   ===================================================================== */
+ 
+.cb-komunitas { background: #fff; color: var(--cb-body-ink); }
+.cb-komunitas section[id] { scroll-margin-top: 5rem; }
+
+/* Tipografi bersama */
+.kt-label {
+  margin: 0 0 1.1rem;
+  color: var(--cb-heading-ink);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.kt-label-green { color: var(--cb-forest); }
+
+.kt-title {
+  margin: 0 0 1rem;
+  color: var(--cb-heading-ink);
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.kt-title-orange { color: #d9820b; }
+
+.kt-lead {
+  max-width: 44rem;
+  margin: 0 0 1.75rem;
+  color: var(--cb-body-ink);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* Tombol */
+.kt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: 1.5px solid transparent;
+  border-radius: 0.35rem;
+  padding: 0.75rem 1.2rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.kt-btn:active { transform: translateY(1px); }
+.kt-btn-dark { background: #0a1024; color: #fff; }
+.kt-btn-dark:hover, .kt-btn-dark:focus-visible { background: var(--cb-forest); color: #fff; }
+.kt-btn-shadow { box-shadow: 4px 4px 0 rgba(10, 16, 36, 0.18); }
+.kt-btn-outline-light { border-color: #fff; background: transparent; color: #fff; }
+.kt-btn-outline-light:hover, .kt-btn-outline-light:focus-visible { background: #fff; color: #0a1024; }
+
+/* Hero */
+.kt-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(480px, 45vw, 860px);   /* tinggi mengikuti lebar layar, seperti mockup */
+  padding: clamp(2rem, 5vw, 3.2rem) 0 clamp(3rem, 7vw, 5rem);
+  color: #fff;
+  background-color: #24402f;
+  background-image:
+    linear-gradient(90deg, rgba(8, 18, 32, 0.88) 0%, rgba(8, 18, 32, 0.55) 55%, rgba(8, 18, 32, 0.15) 100%),
+    url("Assets/img/Sahabat taman.png");
+  background-size: cover;
+  background-position: center;
+}
+.kt-breadcrumb {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+.kt-breadcrumb li + li::before { content: "/"; margin-right: 0.5rem; }
+.kt-breadcrumb a { color: inherit; text-decoration: none; }
+.kt-breadcrumb a:hover { text-decoration: underline; }
+.kt-kicker {
+  margin: 0 0 0.8rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.kt-hero-title {
+  margin: 0 0 1rem;
+  font-size: clamp(2.3rem, 5vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.kt-hero-lead {
+  max-width: 36rem;
+  margin: 0 0 1.5rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.kt-hero-note { margin: 1.4rem 0 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.85); }
+
+/* Find community */
+.kt-find { padding: var(--cb-section-y) 0; background: #fff; }
+
+.kt-search { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 1.4rem; }
+.kt-search-input {
+  flex: 1 1 18rem;
+  min-width: 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--cb-soft-line);
+  border-radius: 0.35rem;
+  background: #f7f8f5;
+  color: var(--cb-heading-ink);
+  font: inherit;
+  font-size: 0.82rem;
+}
+.kt-search-input:focus, .kt-region:focus { outline: 2px solid var(--cb-forest-mid); outline-offset: 1px; }
+.kt-region {
+  padding: 0.75rem 1rem;
+  border: 1.5px solid #0a1024;
+  border-radius: 0.35rem;
+  background: #fff;
+  color: var(--cb-heading-ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.kt-chips { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1.9rem; }
+.kt-chip {
+  padding: 0.65rem 1.05rem;
+  border: 1.5px solid var(--cb-forest);
+  border-radius: 0.3rem;
+  background: #fff;
+  color: var(--cb-forest);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.kt-chip:hover { background: #eaf4e8; }
+.kt-chip.is-active { background: #0a1024; border-color: #0a1024; color: #fff; }
+
+/* Kartu komunitas */
+.kt-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.2rem;
+  border: 1.5px solid var(--cb-hijauterang);
+  border-radius: 0.4rem;
+  background: #f1fff5;
+  box-shadow: 10px 10px 0 #aab6dc;
+}
+.kt-card-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 1.2rem;
+  border-radius: 0.3rem;
+  object-fit: cover;
+  background: #cfe3d2;
+}
+.kt-card-cat { margin: 0 0 0.9rem; color: #3b4a40; font-size: 0.7rem; font-weight: 700; }
+.kt-card-title { margin: 0 0 0.9rem; color: var(--cb-forest); font-size: 1.3rem; font-weight: 800; }
+.kt-card-text { margin: 0 0 1rem; color: var(--cb-body-ink); font-size: 0.8rem; line-height: 1.65; }
+.kt-card-focus { margin: 0 0 1.1rem; color: var(--cb-forest); font-size: 0.72rem; }
+.kt-card-btn {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.7rem 1rem;
+  border-radius: 0.3rem;
+  background: #c8f1d6;
+  color: var(--cb-forest);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.kt-card-btn:hover, .kt-card-btn:focus-visible { background: #aee6c2; color: var(--cb-forest-dark); }
+.kt-cards { padding-bottom: 0.9rem; }
+.kt-empty { margin: 1.5rem 0 0; color: var(--cb-body-ink); font-size: 0.85rem; }
+.kt-empty[hidden] { display: none; }
+
+/* Spotlight */
+.kt-spotlight { padding: clamp(2.5rem, 5vw, 3.5rem) 0; background: #eaf0ff; }
+.kt-badge {
+  display: inline-block;
+  margin-bottom: 1.2rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 0.25rem;
+  background: #0a1024;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 rgba(10, 16, 36, 0.2);
+}
+.kt-spotlight .kt-lead { max-width: 30rem; font-size: 0.92rem; }
+.kt-list-title { margin: 0 0 0.35rem; color: var(--cb-heading-ink); font-size: 0.82rem; }
+.kt-list { margin: 0 0 1.5rem; padding: 0; list-style: none; color: var(--cb-body-ink); font-size: 0.8rem; line-height: 1.8; }
+.kt-list li::before { content: "•"; margin-right: 0.4rem; }
+.kt-spotlight-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.5rem;
+  object-fit: cover;
+  background: #c9d6f0;
+}
+
+/* Get involved */
+.kt-involved { padding: var(--cb-section-y) 0 clamp(2.5rem, 5vw, 3.5rem); background: #fff; }
+.kt-step { height: 100%; padding: 1.4rem 1.4rem 1.6rem; border-radius: 0.4rem; }
+.kt-step-sand { background: #f0ebdb; }
+.kt-step-sky { background: #e2ebe4; }
+.kt-step-olive { background: #ebeed9; }
+.kt-step-num { margin: 0 0 1rem; color: #0a1024; font-size: 1.7rem; font-weight: 800; }
+.kt-step-title { margin: 0 0 0.9rem; color: var(--cb-heading-ink); font-size: 1.15rem; font-weight: 800; }
+.kt-step-text { margin: 0; color: var(--cb-body-ink); font-size: 0.8rem; line-height: 1.65; }
+
+.kt-propose {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid var(--cb-hairline);
+  border-radius: 0.4rem;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(20, 48, 31, 0.06);
+}
+.kt-propose-title { margin: 0 0 0.45rem; color: #0a1024; font-size: 1.15rem; font-weight: 800; }
+.kt-propose-text { margin: 0; color: var(--cb-body-ink); font-size: 0.82rem; }
+
+@media (max-width: 991.98px) {
+  .kt-card { box-shadow: 6px 6px 0 #aab6dc; }
+  .kt-hero {
+    background-image:
+      linear-gradient(180deg, rgba(8, 18, 32, 0.8) 0%, rgba(8, 18, 32, 0.6) 100%),
+      url("Assets/img/komunitas-hero.png");
+  }
 }

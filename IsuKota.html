@@ -244,38 +244,43 @@
     <h2 class="ik-title">Kenali lingkungan Anda.</h2>
     <p class="ik-lead">Jelajahi kawasan yang ingin Anda amati, lalu bagikan kebutuhan yang Anda temukan.</p>
 
-    <div class="row g-4 mt-1">
+        <div class="row g-4 align-items-stretch mt-2">
       <div class="col-12 col-lg-4">
-        <form class="ik-panel" id="ikLocationForm" novalidate>
-          <p class="ik-panel-title">Lokasi pengamatan</p>
-          <label for="ikSearch" class="visually-hidden">Kelurahan atau kawasan</label>
-          <div class="ik-input-icon">
-            <i class="bi bi-geo-alt" aria-hidden="true"></i>
-            <input type="search" id="ikSearch" class="ik-input" list="ikPlaces"
-                   placeholder="Ketik kelurahan atau kawasan" autocomplete="off">
-            <datalist id="ikPlaces"></datalist>
+        <form class="cb-filter-panel" id="communityFilters">
+          <p class="cb-filter-label">Jelajahi lokasi</p>
+
+          <label for="location" class="form-label cb-field-label">Kota</label>
+          <select class="form-select cb-select" id="location">
+            <option value="bandung" selected>Bandung, Jawa Barat</option>
+            <option value="jakarta">Jakarta, DKI Jakarta</option>
+            <option value="surabaya">Surabaya, Jawa Timur</option>
+            <option value="yogyakarta">Yogyakarta, DI Yogyakarta</option>
+          </select>
+
+          <label for="locationSearch" class="form-label cb-field-label">Cari ruang publik</label>
+          <div class="cb-search-field">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" class="form-control cb-search-input" id="locationSearch"
+                   placeholder="Cari nama taman atau kota...">
           </div>
-          <button type="button" id="ikLocate" class="btn ik-btn ik-btn-green">
-            Gunakan lokasi saya <i class="bi bi-arrow-right" aria-hidden="true"></i>
+
+          <button type="submit" class="btn cb-btn cb-btn-forest w-100">
+            Cari lokasi <i class="bi bi-arrow-right" aria-hidden="true"></i>
           </button>
-          <p class="ik-panel-hint" id="ikStatus" role="status" aria-live="polite">
-            Tentukan kawasan untuk memulai pengamatan lingkungan.
+
+          <p class="cb-filter-hint mb-0">
+            Titik lokasi bersumber dari OpenStreetMap. Periksa sumber untuk detail tempat;
+            peta ini tidak menampilkan jadwal acara.
           </p>
         </form>
       </div>
 
       <div class="col-12 col-lg-8">
-        <div class="ik-map-wrap">
-          <div id="ikMap" class="ik-map" role="region" aria-label="Peta ruang publik di sekitar Anda"></div>
-          <a class="ik-map-card" id="ikMapCard" href="#" target="_blank" rel="noopener noreferrer" hidden>
-            <span class="ik-map-card-icon" aria-hidden="true"><i class="bi bi-tree-fill"></i></span>
-            <span class="ik-map-card-body">
-              <strong id="ikCardName">—</strong>
-              <small id="ikCardMeta">—</small>
-            </span>
-            <i class="bi bi-arrow-right ik-map-card-arrow" aria-hidden="true"></i>
-          </a>
-        </div>
+        <div id="communityMap" class="cb-map" role="region" aria-label="Peta ruang publik"></div>
+        <p class="cb-map-status" id="mapStatus" role="status" aria-live="polite">
+          Memuat lokasi ruang publik...
+        </p>
+        <div class="cb-location-results" id="locationResults" aria-live="polite"></div>
       </div>
     </div>
 
@@ -461,6 +466,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="JavaScript/script.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="JavaScript/isu-kota.js"></script>
+<script src="JavaScript/community-map.js"></script>
+</body>
 </body>
 </html>

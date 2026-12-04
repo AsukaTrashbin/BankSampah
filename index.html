@@ -391,112 +391,13 @@
         <div class="cb-location-results" id="locationResults" aria-live="polite"></div>
       </div>
     </div>
+      <div class="cb-location-results" id="locationResults" aria-live="polite"></div>
+      </div>
+    </div>
 
-    <script>
-  const cbMap = L.map('cb-leaflet-map').setView([-6.9175, 107.6191], 13);
+  </div>
+</section>
 
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; OpenStreetMap contributors'
-  }).addTo(cbMap);
-
-  const cities = {
-    bandung: {
-      name: 'Bandung',
-      center: [-6.9175, 107.6191],
-      zoom: 13,
-      places: [
-        { lat: -6.9147, lng: 107.6098, title: 'Berkebun bersama warga', type: 'Aksi lingkungan' },
-        { lat: -6.9030, lng: 107.6250, title: 'Bersih sungai', type: 'Aksi lingkungan' },
-        { lat: -6.9270, lng: 107.6350, title: 'Tanam pohon di taman kota', type: 'Aksi lingkungan' }
-      ]
-    },
-    jakarta: {
-      name: 'Jakarta',
-      center: [-6.2088, 106.8456],
-      zoom: 12,
-      places: [
-        { lat: -6.1754, lng: 106.8272, title: 'Kerja bakti di Monas', type: 'Kerja bakti' },
-        { lat: -6.1352, lng: 106.8133, title: 'Bersih-bersih Kota Tua', type: 'Aksi lingkungan' }
-      ]
-    },
-    surabaya: {
-      name: 'Surabaya',
-      center: [-7.2575, 112.7521],
-      zoom: 13,
-      places: [
-        { lat: -7.2459, lng: 112.7378, title: 'Taman Bungkul bersama warga', type: 'Aksi lingkungan' },
-        { lat: -7.2650, lng: 112.7480, title: 'Tanam pohon di Surabaya', type: 'Aksi lingkungan' }
-      ]
-    },
-    yogyakarta: {
-      name: 'Yogyakarta',
-      center: [-7.7956, 110.3695],
-      zoom: 13,
-      places: [
-        { lat: -7.8014, lng: 110.3644, title: 'Bersih Taman Pintar', type: 'Kerja bakti' },
-        { lat: -7.7836, lng: 110.3900, title: 'Berkebun di Alun-alun', type: 'Aksi lingkungan' }
-      ]
-    }
-  };
-
-  const cityMarkers = L.layerGroup().addTo(cbMap);
-  const citySelect = document.getElementById('location');
-  const filterForm = document.getElementById('communityFilters');
-  const cardTitle = document.getElementById('cbActivityTitle');
-  const cardMeta = document.getElementById('cbActivityMeta');
-
-  function updateCard(key, place) {
-    const city = cities[key];
-    const p = place || city.places[0];
-    if (!p) return;
-    cardTitle.textContent = p.title;
-    cardMeta.textContent = `${p.type} · ${city.name}`;
-  }
-
-  function showCity(key) {
-    const city = cities[key];
-    if (!city) return;
-
-    cbMap.setView(city.center, city.zoom);
-    cityMarkers.clearLayers();
-
-    city.places.forEach(p => {
-      L.marker([p.lat, p.lng])
-        .bindPopup(p.title)
-        .on('click', () => updateCard(key, p))
-        .addTo(cityMarkers);
-    });
-
-    updateCard(key);
-  }
-
-  citySelect.addEventListener('change', () => showCity(citySelect.value));
-
-  filterForm.addEventListener('submit', e => {
-    e.preventDefault();
-    const q = document.getElementById('locationSearch').value.trim().toLowerCase();
-    if (!q) return;
-
-    const cityMatch = Object.keys(cities).find(k =>
-      k.includes(q) || cities[k].name.toLowerCase().includes(q)
-    );
-    if (cityMatch) {
-      citySelect.value = cityMatch;
-      showCity(cityMatch);
-      return;
-    }
-
-    const key = citySelect.value;
-    const place = cities[key].places.find(p => p.title.toLowerCase().includes(q));
-    if (place) {
-      cbMap.setView([place.lat, place.lng], 16);
-      updateCard(key, place);
-    }
-  });
-
-  showCity(citySelect.value);
-</script>
 
 <!-- ===== Partner categories ===== -->
 <section class="cb-partners">
@@ -774,35 +675,29 @@
   <div class="container-fluid px-4 px-lg-5 py-5">
     <div class="row g-4 g-lg-5">
       <div class="col-12 col-md-6 col-xl-4">
-        <a class="cb-brand cb-brand-footer" href="#home">
-          <span class="cb-logo" aria-hidden="true">
-            <i class="bi bi-trash3-fill"></i>
-          </span>
-          CityBin
-        </a>
+        <a class="cb-brand cb-brand-footer" href="#home">CityBin</a>
         <p class="cb-footer-text">
-          Konsep rancangan SDG 11: Sustainable Cities and Communities. Kami percaya kota
-          yang lebih baik dimulai dari partisipasi warga.
+          Konsep rancangan SDG 11: Sustainable Cities and Communities. Kami percaya kota yang lebih
+          baik dimulai dari partisipasi warga.
         </p>
-        <a href="#kegiatan" class="btn cb-btn cb-btn-white">Kegiatan</a>
+        <a href="Kegiatan.html" class="btn cb-btn cb-btn-white">Find Activities</a>
       </div>
 
       <div class="col-6 col-md-3 col-xl-2 offset-xl-2">
-        <h2 class="cb-footer-heading">ISU KOTA</h2>
+        <h2 class="cb-footer-heading">City Issues</h2>
         <ul class="cb-footer-links">
-          <li><a href="#komunitas">Public Space</a></li>
-          <li><a href="#komunitas">Transport</a></li>
-          <li><a href="#komunitas">Settlement</a></li>
+          <li><a href="IsuKota.html#isu">Public Space</a></li>
+          <li><a href="IsuKota.html#isu">Transport</a></li>
+          <li><a href="IsuKota.html#isu">Settlement</a></li>
         </ul>
       </div>
 
       <div class="col-6 col-md-3 col-xl-2">
-        <h2 class="cb-footer-heading">KOMUNITAS</h2>
+        <h2 class="cb-footer-heading">Community</h2>
         <ul class="cb-footer-links">
-          <li><a href="#kegiatan">Activities</a></li>
+          <li><a href="Kegiatan.html">Activities</a></li>
           <li><a href="#faq">FAQ</a></li>
-          <li><a href="#feedback">Feedback</a></li>
-          <li><a href="#rancangan">Design</a></li>
+          <li><a href="Komunitas.html">Design</a></li>
         </ul>
       </div>
     </div>

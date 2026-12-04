@@ -1,16 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Komunitas CityBin — temukan komunitas dengan kepedulian yang sama, berbagi pengetahuan, dan bergerak untuk lingkungan tempat tinggal.">
+  <title>Komunitas — CityBin</title>
+
+  <link rel="icon" type="image/jpeg" href="Assets/img/Logo.jpg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <!-- ===== Navbar ===== -->
+<body class="cb-komunitas">
+
+<!-- ===== Navbar ===== -->
 <nav class="navbar navbar-expand-lg cb-navbar" id="home">
   <div class="container">
-    <a class="cb-brand" href="#home">
+    <a class="cb-brand" href="index.html">
       <span class="cb-logo" aria-hidden="true">
         <img src="Assets/img/Logo.jpg" alt="Logo" width="50">
       </span>
@@ -25,31 +34,220 @@
 
     <div class="collapse navbar-collapse" id="cbNav">
       <ul class="navbar-nav cb-nav ms-auto align-items-lg-center">
-        <li class="nav-item">
-          <a class="nav-link active" href="index.html" aria-current="page">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="IsuKota.html">Isu Kota</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="Komunitas.html">Komunitas</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="Kegiatan.html">Kegiatan</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="SetorSampah.html">Setor Sampah</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#feedback">Feedback</a>
-        </li>
-        <li class="nav-item">
-          <a class="cb-login" href="login.html">Login</a>
-        </li>
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="IsuKota.html">Isu Kota</a></li>
+        <li class="nav-item"><a class="nav-link active" href="Komunitas.html" aria-current="page">Komunitas</a></li>
+        <li class="nav-item"><a class="nav-link" href="Kegiatan.html">Kegiatan</a></li>
+        <li class="nav-item"><a class="nav-link" href="SetorSampah.html">Setor Sampah</a></li>
+        <li class="nav-item"><a class="cb-login" href="login.html">Login</a></li>
       </ul>
     </div>
   </div>
 </nav>
-    
+
+<main>
+
+<!-- ===== Hero ===== -->
+<header class="kt-hero">
+  <div class="container">
+    <p class="kt-kicker">Community · Better Together</p>
+    <h1 class="kt-hero-title">Better cities<br>start together.</h1>
+    <p class="kt-hero-lead">
+      Temukan komunitas dengan kepedulian yang sama. Berbagi pengetahuan, menyusun ide,
+      dan bergerak untuk lingkungan tempat tinggal.
+    </p>
+    <a href="#cari" class="btn kt-btn kt-btn-outline-light">
+      Find Your Community <i class="bi bi-arrow-right" aria-hidden="true"></i>
+    </a>
+    <p class="kt-hero-note">Konsep rancangan · Nama komunitas dan cerita di halaman ini merupakan contoh.</p>
+  </div>
+</header>
+
+<!-- ===== Find Community ===== -->
+<section class="kt-find" id="cari">
+  <div class="container">
+    <p class="kt-label">Find your community</p>
+    <h2 class="kt-title kt-title-orange">Find Community</h2>
+    <p class="kt-lead">Jelajahi komunitas berdasarkan minat dan bentuk keterlibatan yang sesuai untuk Anda.</p>
+
+    <form class="kt-search" id="ktSearchForm" role="search">
+      <label for="ktSearch" class="visually-hidden">Cari nama komunitas atau wilayah</label>
+      <input type="search" id="ktSearch" class="kt-search-input" placeholder="Cari nama komunitas atau wilayah..." autocomplete="off">
+      <button type="submit" class="btn kt-btn kt-btn-dark">Search</button>
+      <label for="ktRegion" class="visually-hidden">Wilayah</label>
+      <select id="ktRegion" class="kt-region">
+        <option value="">Semua wilayah</option>
+        <option value="bandung">Bandung</option>
+        <option value="jakarta">Jakarta</option>
+        <option value="yogyakarta">Yogyakarta</option>
+      </select>
+    </form>
+
+    <div class="kt-chips" id="ktChips" role="group" aria-label="Filter kategori">
+      <button type="button" class="kt-chip is-active" data-filter="all" aria-pressed="true">Semua</button>
+      <button type="button" class="kt-chip" data-filter="ruang-hijau" aria-pressed="false">Ruang hijau</button>
+      <button type="button" class="kt-chip" data-filter="mobilitas" aria-pressed="false">Mobilitas</button>
+      <button type="button" class="kt-chip" data-filter="lingkungan" aria-pressed="false">Lingkungan</button>
+      <button type="button" class="kt-chip" data-filter="siaga-bencana" aria-pressed="false">Siaga bencana</button>
+    </div>
+
+    <div class="row g-4 kt-cards" id="ktCards">
+      <div class="col-12 col-md-6 col-lg-4" data-category="ruang-hijau" data-region="bandung">
+        <article class="kt-card">
+          <img class="kt-card-img" src="Assets/img/Foto Sahabat Taman.png"
+               alt="Warga menanam bunga bersama di taman kota" loading="lazy">
+          <p class="kt-card-cat">Ruang hijau</p>
+          <h3 class="kt-card-title">Sahabat Taman</h3>
+          <p class="kt-card-text">Mendorong taman yang nyaman, teduh, dan terbuka bagi semua warga.</p>
+          <p class="kt-card-focus">Fokus: perawatan ruang publik</p>
+          <a href="#spotlight" class="kt-card-btn">Lihat komunitas</a>
+        </article>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4" data-category="mobilitas" data-region="jakarta">
+        <article class="kt-card">
+          <img class="kt-card-img" src="Assets/img/Langkah Kota.png"
+               alt="Warga berjalan di trotoar, termasuk pengguna kursi roda" loading="lazy">
+          <p class="kt-card-cat">Mobilitas</p>
+          <h3 class="kt-card-title">Langkah Kota</h3>
+          <p class="kt-card-text">Mengenali hambatan trotoar dan mengajak warga berjalan kaki bersama.</p>
+          <p class="kt-card-focus">Fokus: aksesibilitas perjalanan</p>
+          <a href="#spotlight" class="kt-card-btn">Lihat komunitas</a>
+        </article>
+      </div>
+
+      <div class="col-12 col-md-6 col-lg-4" data-category="lingkungan" data-region="yogyakarta">
+        <article class="kt-card">
+          <img class="kt-card-img" src="Assets/img/Warga Sirkular.png"
+               alt="Warga memilah sampah di meja bank sampah" loading="lazy">
+          <p class="kt-card-cat">Lingkungan</p>
+          <h3 class="kt-card-title">Warga Sirkular</h3>
+          <p class="kt-card-text">Belajar memilah sampah dan merancang kebiasaan minim limbah di rumah.</p>
+          <p class="kt-card-focus">Fokus: pengelolaan lingkungan</p>
+          <a href="SetorSampah.html" class="kt-card-btn">Lihat komunitas</a>
+        </article>
+      </div>
+    </div>
+
+    <p class="kt-empty" id="ktEmpty" role="status" hidden>
+      Tidak ada komunitas yang cocok. Coba kata kunci atau filter lain.
+    </p>
+  </div>
+</section>
+
+<!-- ===== Spotlight ===== -->
+<section class="kt-spotlight" id="spotlight">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-12 col-lg-6">
+        <span class="kt-badge">Community Spotlight</span>
+        <h2 class="kt-title">Satu taman, banyak suara.</h2>
+        <p class="kt-lead">
+          Contoh cerita Sahabat Taman: mengumpulkan masukan anak, lansia, dan penyandang
+          disabilitas untuk ruang bersama yang lebih nyaman.
+        </p>
+        <p class="kt-list-title">Bentuk kontribusi</p>
+        <ul class="kt-list">
+          <li>Mendengarkan kebutuhan pengguna taman.</li>
+          <li>Menggambar ide penataan bersama.</li>
+          <li>Menyusun jadwal perawatan lingkungan.</li>
+        </ul>
+        <a href="#cari" class="btn kt-btn kt-btn-dark kt-btn-shadow">Lihat komunitas</a>
+      </div>
+      <div class="col-12 col-lg-6">
+        <img class="kt-spotlight-img" src="Assets/img/Community Spotlight.png"
+             alt="Warga dari berbagai usia berdiskusi merancang taman di meja kayu" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Get involved ===== -->
+<section class="kt-involved" id="terlibat">
+  <div class="container">
+    <p class="kt-label kt-label-green">Get involved</p>
+    <h2 class="kt-title">Get Involved</h2>
+    <p class="kt-lead">Pilih peran sesuai waktu dan kemampuan Anda. Tidak harus menjadi ahli untuk mulai berkontribusi.</p>
+
+    <div class="row g-4">
+      <div class="col-12 col-md-4">
+        <article class="kt-step kt-step-sand">
+          <p class="kt-step-num">01</p>
+          <h3 class="kt-step-title">Temukan minat Anda</h3>
+          <p class="kt-step-text">Pilih isu dan komunitas yang sesuai dengan kepedulian Anda.</p>
+        </article>
+      </div>
+      <div class="col-12 col-md-4">
+        <article class="kt-step kt-step-sky">
+          <p class="kt-step-num">02</p>
+          <h3 class="kt-step-title">Kenali komunitas</h3>
+          <p class="kt-step-text">Baca tujuan, kegiatan, dan panduan partisipasi sebelum bergabung.</p>
+        </article>
+      </div>
+      <div class="col-12 col-md-4">
+        <article class="kt-step kt-step-olive">
+          <p class="kt-step-num">03</p>
+          <h3 class="kt-step-title">Mulai berkontribusi</h3>
+          <p class="kt-step-text">Ikuti diskusi atau kegiatan pertama dan bagikan ide dengan saling menghargai.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="kt-propose">
+      <div>
+        <h3 class="kt-propose-title">Belum menemukan komunitas yang sesuai?</h3>
+        <p class="kt-propose-text">Ajak tetangga dan bentuk ruang kolaborasi untuk isu di lingkungan Anda.</p>
+      </div>
+      <a href="IsuKota.html#sampaikan" class="btn kt-btn kt-btn-dark">Usulkan komunitas</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="cb-site-footer w-100">
+  <div class="container-fluid px-4 px-lg-5 py-5">
+    <div class="row g-4 g-lg-5">
+      <div class="col-12 col-md-6 col-xl-4">
+        <a class="cb-brand cb-brand-footer" href="index.html">CityBin</a>
+        <p class="cb-footer-text">
+          Konsep rancangan SDG 11: Sustainable Cities and Communities. Kota yang inklusif, aman,
+          tangguh, dan berkelanjutan melalui partisipasi warga.
+        </p>
+        <a href="Kegiatan.html" class="btn cb-btn cb-btn-white">Kegiatan</a>
+      </div>
+
+      <div class="col-6 col-md-3 col-xl-2 offset-xl-2">
+        <h2 class="cb-footer-heading">Isu Kota</h2>
+        <ul class="cb-footer-links">
+          <li><a href="IsuKota.html#isu">Public Space</a></li>
+          <li><a href="IsuKota.html#isu">Transport</a></li>
+          <li><a href="IsuKota.html#isu">Settlement</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-md-3 col-xl-2">
+        <h2 class="cb-footer-heading">Komunitas</h2>
+        <ul class="cb-footer-links">
+          <li><a href="Kegiatan.html">Activities</a></li>
+          <li><a href="IsuKota.html#faq">FAQ</a></li>
+          <li><a href="#cari">Design</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cb-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mt-5 pt-4">
+      <p class="mb-0">© 2026 Konsep SDG 11. All rights reserved.</p>
+      <div class="cb-footer-legal d-flex gap-4">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
 </body>
 </html>
