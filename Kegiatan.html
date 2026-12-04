@@ -1,15 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kegiatan — CityBin</title>
+  <link rel="icon" type="image/jpeg" href="Assets/img/Logo.jpg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <!-- ===== Navbar ===== -->
+<body class="cb-kegiatan">
+<!-- ===== Navbar ===== -->
 <nav class="navbar navbar-expand-lg cb-navbar" id="home">
   <div class="container">
-    <a class="cb-brand" href="#home">
+    <a class="cb-brand" href="index.html">
       <span class="cb-logo" aria-hidden="true">
         <img src="Assets/img/Logo.jpg" alt="Logo" width="50">
       </span>
@@ -24,31 +31,182 @@
 
     <div class="collapse navbar-collapse" id="cbNav">
       <ul class="navbar-nav cb-nav ms-auto align-items-lg-center">
-        <li class="nav-item">
-          <a class="nav-link active" href="Home.html" aria-current="page">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="IsuKota.html">Isu Kota</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="Komunitas.html">Rancangan</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="Kegiatan.html">Kegiatan</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="SetorSampah.html">Setor Sampah</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#feedback">Feedback</a>
-        </li>
-        <li class="nav-item">
-          <a class="cb-login" href="login.html">Login</a>
-        </li>
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="IsuKota.html">Isu Kota</a></li>
+        <li class="nav-item"><a class="nav-link" href="Komunitas.html">Komunitas</a></li>
+        <li class="nav-item"><a class="nav-link active" href="Kegiatan.html" aria-current="page">Kegiatan</a></li>
+        <li class="nav-item"><a class="nav-link" href="SetorSampah.html">Setor Sampah</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#feedback">Feedback</a></li>
+        <li class="nav-item"><a class="cb-login" href="login.html">Login</a></li>
       </ul>
     </div>
   </div>
 </nav>
 
+<main>
+  <header class="act-hero">
+    <div class="container">
+      <nav aria-label="Breadcrumb">
+        <ol class="act-breadcrumb"><li><a href="index.html">Beranda</a></li><li>Kegiatan</li></ol>
+      </nav>
+      <p class="act-kicker">Activities · Small actions, shared change</p>
+      <h1>Find activities.<br>Make a difference.</h1>
+      <p class="act-lead">Dari merawat taman hingga berdiskusi tentang lingkungan, temukan cara untuk berpartisipasi dalam komunitas kota.</p>
+      <a href="#activities" class="btn act-btn act-btn-outline">Find Activities <i class="bi bi-arrow-right"></i></a>
+      <p class="act-note">Konsep rancangan · Kegiatan, lokasi, dan jadwal di halaman ini merupakan contoh.</p>
+    </div>
+  </header>
+
+  <section class="act-section" id="activities">
+    <div class="container">
+      <p class="act-label">Upcoming activities</p>
+      <h2 class="act-title">Find Your Next Activity</h2>
+      <p class="act-lead-dark">Cari berdasarkan minat, lokasi, dan waktu. Informasi aksesibilitas tersedia pada detail kegiatan.</p>
+
+      <div class="act-search-row">
+        <input id="actSearch" type="search" placeholder="Cari kegiatan atau komunitas..." aria-label="Cari kegiatan">
+        <button class="act-control act-location" type="button"><i class="bi bi-geo-alt"></i> Semua lokasi</button>
+        <button class="act-control act-time" type="button"><i class="bi bi-clock"></i> Semua waktu</button>
+        <button id="actSearchButton" class="act-search-btn" type="button">Search</button>
+      </div>
+
+      <div class="act-chips" aria-label="Filter kegiatan">
+        <button class="act-chip is-active" data-category="all" type="button">Semua</button>
+        <button class="act-chip" data-category="volunteer" type="button">Volunteer</button>
+        <button class="act-chip" data-category="workshop" type="button">Workshop</button>
+        <button class="act-chip" data-category="discussion" type="button">Diskusi warga</button>
+      </div>
+
+      <div class="row g-4 act-card-row" id="actCards">
+        <div class="col-12 col-md-6 col-lg-4 act-card-item" data-category="volunteer" data-search="rawat taman bersama sahabat taman">
+          <article class="act-card">
+            <img src="Assets/img/Foto Sahabat Taman.png" alt="Warga merawat taman bersama" loading="lazy">
+            <span class="act-card-category">Volunteer</span>
+            <h3>Rawat Taman Bersama</h3>
+            <p>Bersihkan area taman dan diskusikan cara merawat ruang hijau.</p>
+            <time datetime="2026-11-14">14 November 2026 · 07:00–09:00</time>
+            <small>Oleh Sahabat Taman</small>
+            <a href="#spotlight" class="act-card-btn">Lihat detail</a>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 act-card-item" data-category="workshop" data-search="pilah sampah dari rumah warga sirkular">
+          <article class="act-card">
+            <img src="Assets/img/Warga Sirkular.png" alt="Warga mengikuti workshop memilah sampah" loading="lazy">
+            <span class="act-card-category">Workshop</span>
+            <h3>Pilah Sampah dari Rumah</h3>
+            <p>Kenali jenis sampah dan susun mekanisme pemilahan sederhana.</p>
+            <time datetime="2026-11-21">21 November 2026 · 09:00–11:00</time>
+            <small>Oleh Warga Sirkular</small>
+            <a href="#jadwal" class="act-card-btn">Lihat detail</a>
+          </article>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 act-card-item" data-category="discussion" data-search="kota ramah pejalan kaki langkah kota">
+          <article class="act-card">
+            <img src="Assets/img/Langkah Kota.png" alt="Warga berdiskusi mengenai pejalan kaki" loading="lazy">
+            <span class="act-card-category">Diskusi warga</span>
+            <h3>Kota Ramah Pejalan Kaki</h3>
+            <p>Bagikan pengalaman dan ide untuk trotoar yang lebih aman.</p>
+            <time datetime="2026-11-28">28 November 2026 · 15:00–18:30</time>
+            <small>Oleh Langkah Kota</small>
+            <a href="#jadwal" class="act-card-btn">Lihat detail</a>
+          </article>
+        </div>
+      </div>
+      <p id="actEmpty" class="act-empty" hidden>Tidak ada kegiatan yang cocok.</p>
+    </div>
+  </section>
+
+  <section class="act-spotlight" id="spotlight">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-12 col-lg-6">
+          <img src="Assets/img/Foto Sahabat Taman.png" alt="Kegiatan Rawat Taman Bersama" loading="lazy">
+        </div>
+        <div class="col-12 col-lg-6">
+          <span class="act-badge">Activity Spotlight</span>
+          <h2>Rawat Taman Bersama</h2>
+          <p>Luangkan waktu untuk merawat ruang hijau dan berkenalan dengan warga yang memiliki kepedulian yang sama.</p>
+          <ul>
+            <li>Sabtu, 14 November 2026 · 07:00–09:00</li>
+            <li>Titik kumpul: pintu masuk Taman Lingkungan</li>
+            <li>Penyelenggara: Sahabat Taman</li>
+          </ul>
+          <a href="#jadwal" class="act-orange-btn">Daftar kegiatan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="act-schedule" id="jadwal">
+    <div class="container">
+      <p class="act-label">Rangkaian selanjutnya</p>
+      <h2 class="act-title">Rencanakan Langkah Berikutnya</h2>
+      <p class="act-lead-dark">Ringkasan agenda untuk membantu Anda memilih kegiatan berikutnya.</p>
+      <div class="act-table-wrap">
+        <table>
+          <thead><tr><th>Tanggal</th><th>Kegiatan</th><th>Format</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>14 Nov</td><td>Rawat Taman Bersama</td><td>Luring · Taman lingkungan</td><td><button type="button">Detail</button></td></tr>
+            <tr><td>21 Nov</td><td>Pilah Sampah dari Rumah</td><td>Luring · Balai warga</td><td><button type="button">Detail</button></td></tr>
+            <tr><td>28 Nov</td><td>Kota Ramah Pejalan Kaki</td><td>Daring · Diskusi warga</td><td><button type="button">Detail</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="cb-site-footer w-100">
+  <div class="container-fluid px-4 px-lg-5 py-5">
+    <div class="row g-4 g-lg-5">
+      <div class="col-12 col-md-6 col-xl-4">
+        <a class="cb-brand cb-brand-footer" href="index.html">CityBin</a>
+        <p class="cb-footer-text">Konsep rancangan pengelolaan kota berkelanjutan melalui partisipasi warga.</p>
+        <a href="SetorSampah.html" class="btn cb-btn cb-btn-white">Setor Sampah</a>
+      </div>
+      <div class="col-6 col-md-3 col-xl-2 offset-xl-2">
+        <h2 class="cb-footer-heading">Isu Kota</h2>
+        <ul class="cb-footer-links"><li><a href="IsuKota.html">Public Space</a></li><li><a href="IsuKota.html">Transport</a></li><li><a href="IsuKota.html">Settlement</a></li></ul>
+      </div>
+      <div class="col-6 col-md-3 col-xl-2">
+        <h2 class="cb-footer-heading">Komunitas</h2>
+        <ul class="cb-footer-links"><li><a href="Kegiatan.html">Activities</a></li><li><a href="index.html#feedback">Feedback</a></li><li><a href="Komunitas.html">Komunitas</a></li></ul>
+      </div>
+    </div>
+    <div class="cb-footer-bottom"><p>© 2026 Konsep SDG 11. All rights reserved.</p><div class="cb-footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function () {
+  var chips = document.querySelectorAll('.act-chip');
+  var cards = document.querySelectorAll('.act-card-item');
+  var search = document.getElementById('actSearch');
+  var empty = document.getElementById('actEmpty');
+  var category = 'all';
+  function filterCards() {
+    var query = (search.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function (card) {
+      var categoryMatch = category === 'all' || card.dataset.category === category;
+      var searchMatch = !query || card.dataset.search.indexOf(query) !== -1;
+      card.hidden = !(categoryMatch && searchMatch);
+      if (!card.hidden) visible++;
+    });
+    empty.hidden = visible !== 0;
+  }
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (item) { item.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      category = chip.dataset.category;
+      filterCards();
+    });
+  });
+  search.addEventListener('input', filterCards);
+  document.getElementById('actSearchButton').addEventListener('click', filterCards);
+})();
+</script>
 </body>
 </html>

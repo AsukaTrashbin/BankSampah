@@ -2955,3 +2955,239 @@ html {
       url("Assets/img/komunitas-hero.png");
   }
 }
+
+/* =========================================================
+   Halaman Kegiatan
+   ========================================================= */
+.cb-kegiatan,
+.cb-setor {
+  background: #fff;
+  color: #1a2534;
+}
+
+.act-hero {
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(7, 16, 40, 0.92) 0%, rgba(7, 16, 40, 0.68) 48%, rgba(7, 16, 40, 0.12) 100%),
+    url("Assets/img/Footage.png") center 42% / cover no-repeat;
+}
+.act-breadcrumb {
+  display: flex;
+  gap: .5rem;
+  margin: 0 0 2.2rem;
+  padding: 0;
+  list-style: none;
+  font-size: .78rem;
+  color: rgba(255,255,255,.78);
+}
+.act-breadcrumb li + li::before { content: "/"; margin-right: .5rem; }
+.act-breadcrumb a { color: inherit; text-decoration: none; }
+.act-kicker {
+  margin: 0 0 .8rem;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.act-hero h1 {
+  margin: 0 0 1rem;
+  max-width: 680px;
+  font-size: clamp(2.7rem, 5.5vw, 4.6rem);
+  line-height: 1.05;
+  letter-spacing: -.03em;
+}
+.act-lead { max-width: 650px; line-height: 1.7; }
+.act-btn {
+  margin-top: .8rem;
+  border-radius: .35rem;
+  font-weight: 700;
+  font-size: .86rem;
+}
+.act-btn-outline { border: 1.5px solid #fff; color: #fff; }
+.act-btn-outline:hover { background: #fff; color: #0b1731; }
+.act-note { margin: 1.5rem 0 0; font-size: .72rem; color: rgba(255,255,255,.78); }
+.act-section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; background: #fff; }
+.act-label { margin: 0 0 .7rem; color: #40664d; font-size: .73rem; font-weight: 800; text-transform: uppercase; }
+.act-title { margin: 0 0 .8rem; color: #e58a12; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; }
+.act-lead-dark { margin: 0 0 1.7rem; color: #6b746f; font-size: .9rem; }
+.act-search-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) auto auto auto;
+  gap: .8rem;
+  margin-bottom: 1.3rem;
+}
+.act-search-row input {
+  min-width: 0;
+  padding: .8rem 1rem;
+  border: 1px solid #dfe5df;
+  border-radius: .35rem;
+  background: #fafbf8;
+  font-size: .82rem;
+}
+.act-control,
+.act-search-btn {
+  min-height: 44px;
+  padding: .7rem .9rem;
+  border: 1.5px solid #bcd6c2;
+  border-radius: .35rem;
+  background: #fff;
+  color: #1c4c38;
+  font-weight: 700;
+  font-size: .78rem;
+  white-space: nowrap;
+}
+.act-search-btn { border-color: #0b1731; background: #0b1731; color: #fff; }
+.act-chips { display: flex; flex-wrap: wrap; gap: .7rem; margin-bottom: 1.8rem; }
+.act-chip {
+  padding: .62rem 1rem;
+  border: 1.5px solid #e58a12;
+  border-radius: .35rem;
+  background: #fff;
+  color: #1a2534;
+  font-size: .78rem;
+  font-weight: 700;
+}
+.act-chip.is-active { border-color: #0b1731; background: #0b1731; color: #fff; }
+.act-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem;
+  border: 1.5px solid #73b88a;
+  border-radius: .45rem;
+  background: #f1fff5;
+  box-shadow: 9px 9px 0 #bbc4dd;
+}
+.act-card img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  margin-bottom: 1.1rem;
+  border-radius: .28rem;
+  object-fit: cover;
+}
+.act-card-category { margin-bottom: .7rem; color: #4d6355; font-size: .72rem; font-weight: 700; }
+.act-card h3 { margin: 0 0 .65rem; color: #194a38; font-size: 1.23rem; font-weight: 800; }
+.act-card p { margin: 0 0 .8rem; color: #647068; font-size: .8rem; line-height: 1.55; }
+.act-card time { color: #56625b; font-size: .72rem; }
+.act-card small { margin: .3rem 0 1rem; color: #194a38; font-size: .72rem; font-weight: 700; }
+.act-card-btn {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: .65rem .95rem;
+  border: 1.5px solid #194a38;
+  border-radius: .32rem;
+  color: #194a38;
+  font-size: .78rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.act-card-btn:hover { background: #194a38; color: #fff; }
+.act-card-item[hidden] { display: none; }
+.act-empty { margin: 1.5rem 0 0; color: #647068; }
+.act-spotlight { padding: clamp(3rem, 6vw, 5rem) 0; background: #edf1ff; }
+.act-spotlight img { width: 100%; aspect-ratio: 4/3; border-radius: .45rem; object-fit: cover; }
+.act-badge {
+  display: inline-block;
+  margin-bottom: 1.1rem;
+  padding: .5rem .75rem;
+  border-radius: .25rem;
+  background: #0b1731;
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.act-spotlight h2 { margin: 0 0 .8rem; color: #194a38; font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; }
+.act-spotlight p { max-width: 520px; color: #59685f; }
+.act-spotlight ul { margin: 1rem 0 1.4rem; padding: 0; list-style: none; color: #59685f; font-size: .82rem; line-height: 1.9; }
+.act-spotlight li::before { content: "• "; }
+.act-orange-btn { display: inline-block; padding: .72rem 1rem; border-radius: .25rem; background: #e58a12; color: #fff; font-size: .8rem; font-weight: 800; text-decoration: none; }
+.act-schedule { padding: clamp(3.5rem, 7vw, 5.5rem) 0; background: #fff; }
+.act-table-wrap,
+.setor-table-wrap { overflow-x: auto; border: 1.5px solid #76bd8b; border-radius: .45rem; }
+.act-table-wrap table,
+.setor-table-wrap table { width: 100%; margin: 0; border-collapse: collapse; }
+.act-table-wrap th,
+.act-table-wrap td,
+.setor-table-wrap th,
+.setor-table-wrap td { padding: 1rem 1.2rem; border-bottom: 1px solid #edf0ec; font-size: .78rem; }
+.act-table-wrap thead,
+.setor-table-wrap thead { background: #f7faf7; }
+.act-table-wrap th,
+.setor-table-wrap th { text-align: left; }
+.act-table-wrap tr:last-child td,
+.setor-table-wrap tr:last-child td { border-bottom: 0; }
+.act-table-wrap button,
+.setor-table-wrap button { padding: .55rem .75rem; border: 1.5px solid #194a38; border-radius: .3rem; background: #fff; color: #194a38; font-weight: 800; }
+
+/* =========================================================
+   Halaman Setor Sampah
+   ========================================================= */
+.setor-main { padding: 4rem 0 3.5rem; background: #fff; }
+.setor-kicker { margin: 0 0 .7rem; color: #3d6650; font-size: .72rem; font-weight: 800; }
+.setor-main h1 { margin: 0 0 .7rem; color: #111d36; font-size: clamp(2.2rem, 5vw, 3.2rem); font-weight: 800; }
+.setor-lead { margin: 0 0 2rem; color: #6b746f; }
+.setor-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 3rem; }
+.setor-steps article {
+  display: flex;
+  gap: .9rem;
+  min-height: 145px;
+  padding: 1.3rem;
+  border: 1.5px solid #76bd8b;
+  border-radius: .45rem;
+  background: #fff;
+}
+.setor-steps article > span { flex: 0 0 38px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: #194a38; color: #fff; }
+.setor-steps h2 { display: inline-block; margin: 0 .25rem 0 0; color: #194a38; font-size: 1.1rem; }
+.setor-steps h3 { display: inline; margin: 0; color: #111d36; font-size: 1.12rem; font-weight: 800; }
+.setor-steps p { margin: .8rem 0 0; color: #687268; font-size: .82rem; line-height: 1.55; }
+.setor-info { margin-bottom: 2.8rem; }
+.setor-info h2,
+.setor-schedule h2 { margin: 0 0 1rem; color: #111d36; font-size: 1.25rem; font-weight: 800; }
+.setor-table-wrap td:last-child { font-weight: 700; }
+.setor-calculator {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .8rem;
+  padding: 1.1rem;
+  border: 1.5px solid #c5dfc9;
+  border-radius: .45rem;
+  background: #f8fcf8;
+}
+.setor-calculator label { grid-column: span 1; color: #39473f; font-size: .78rem; font-weight: 700; }
+.setor-calculator select,
+.setor-calculator input { width: 100%; grid-row: 2; padding: .75rem .8rem; border: 1px solid #dfe5df; border-radius: .35rem; background: #fff; font-size: .82rem; }
+.setor-calculator label:nth-of-type(2) { grid-column: 2; grid-row: 1; }
+.setor-estimate { grid-column: 1 / -1; display: flex; flex-direction: column; padding: 1rem; border-radius: .35rem; background: #fff; }
+.setor-estimate span { color: #737e77; font-size: .75rem; }
+.setor-estimate strong { color: #194a38; font-size: 1.55rem; }
+.setor-schedule { margin-top: 1rem; }
+.setor-schedule small { display: block; margin-top: .7rem; color: #7a817c; }
+.setor-help { background: #10162b; color: #fff; }
+.setor-help .container { min-height: 90px; }
+.setor-help h2 { margin: 0; font-size: 1.05rem; }
+.setor-whatsapp { padding: .72rem 1rem; border-radius: .35rem; background: #ef870b; color: #fff; font-size: .82rem; font-weight: 800; text-decoration: none; }
+
+@media (max-width: 991.98px) {
+  .act-hero { min-height: 520px; }
+  .act-search-row { grid-template-columns: 1fr 1fr; }
+  .act-search-row input { grid-column: 1 / -1; }
+  .setor-steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 575.98px) {
+  .act-hero { min-height: 480px; }
+  .act-search-row { grid-template-columns: 1fr; }
+  .act-search-row input { grid-column: 1; }
+  .act-location,
+  .act-time { display: none; }
+  .setor-main { padding-top: 2.5rem; }
+  .setor-calculator { grid-template-columns: 1fr; }
+  .setor-calculator label,
+  .setor-calculator label:nth-of-type(2),
+  .setor-calculator select,
+  .setor-calculator input { grid-column: 1; grid-row: auto; }
+  .setor-estimate { grid-column: 1; }
+}

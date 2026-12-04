@@ -1,15 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Setor Sampah — CityBin</title>
+  <link rel="icon" type="image/jpeg" href="Assets/img/Logo.jpg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <!-- ===== Navbar ===== -->
+<body class="cb-setor">
+<!-- ===== Navbar ===== -->
 <nav class="navbar navbar-expand-lg cb-navbar" id="home">
   <div class="container">
-    <a class="cb-brand" href="#home">
+    <a class="cb-brand" href="index.html">
       <span class="cb-logo" aria-hidden="true">
         <img src="Assets/img/Logo.jpg" alt="Logo" width="50">
       </span>
@@ -24,31 +31,110 @@
 
     <div class="collapse navbar-collapse" id="cbNav">
       <ul class="navbar-nav cb-nav ms-auto align-items-lg-center">
-        <li class="nav-item">
-          <a class="nav-link active" href="index.html" aria-current="page">Home</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="IsuKota.html">Isu Kota</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="Komunitas.html">Rancangan</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="Kegiatan.html">Kegiatan</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="SetorSampah.html">Setor Sampah</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#feedback">Feedback</a>
-        </li>
-        <li class="nav-item">
-          <a class="cb-login" href="login.html">Login</a>
-        </li>
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="IsuKota.html">Isu Kota</a></li>
+        <li class="nav-item"><a class="nav-link" href="Komunitas.html">Komunitas</a></li>
+        <li class="nav-item"><a class="nav-link" href="Kegiatan.html">Kegiatan</a></li>
+        <li class="nav-item"><a class="nav-link active" href="SetorSampah.html" aria-current="page">Setor Sampah</a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#feedback">Feedback</a></li>
+        <li class="nav-item"><a class="cb-login" href="login.html">Login</a></li>
       </ul>
     </div>
   </div>
 </nav>
-    
+
+<main class="setor-main">
+  <div class="container">
+    <p class="setor-kicker">Pilah dari rumah, bersih untuk kota</p>
+    <h1>Cara setor sampah</h1>
+    <p class="setor-lead">Pilah sampahmu, bawa ke bank sampah RW, dan tukar dengan uang sesuai berat.</p>
+
+    <div class="setor-steps">
+      <article><span><i class="bi bi-trash3"></i></span><div><h2>1</h2><h3>Pilah</h3><p>Pisahkan plastik, kertas, logam, dan kaca. Bersihkan dan keringkan.</p></div></article>
+      <article><span><i class="bi bi-geo-alt"></i></span><div><h2>2</h2><h3>Bawa ke lokasi</h3><p>Datang ke bank sampah RW sesuai jadwal setor di bawah.</p></div></article>
+      <article><span><i class="bi bi-bank"></i></span><div><h2>3</h2><h3>Timbang dan terima</h3><p>Petugas menimbang, lalu kamu menerima uang sesuai harga per kg.</p></div></article>
+    </div>
+
+    <div class="row g-4 setor-info">
+      <div class="col-12 col-lg-6">
+        <h2>Daftar harga sampah</h2>
+        <div class="setor-table-wrap">
+          <table><thead><tr><th>Jenis</th><th>Harga per kg</th></tr></thead><tbody>
+            <tr><td>Plastik (botol)</td><td>Rp 3.000</td></tr>
+            <tr><td>Kertas</td><td>Rp 2.000</td></tr>
+            <tr><td>Kardus</td><td>Rp 2.500</td></tr>
+            <tr><td>Logam (kaleng)</td><td>Rp 6.000</td></tr>
+            <tr><td>Kaca (botol)</td><td>Rp 1.000</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+      <div class="col-12 col-lg-6">
+        <h2>Hitung estimasi uangmu</h2>
+        <div class="setor-calculator">
+          <label for="setorType">Jenis</label>
+          <select id="setorType">
+            <option value="3000">Plastik (botol)</option>
+            <option value="2000">Kertas</option>
+            <option value="2500">Kardus</option>
+            <option value="6000">Logam (kaleng)</option>
+            <option value="1000">Kaca (botol)</option>
+          </select>
+          <label for="setorWeight">Berat (kg)</label>
+          <input id="setorWeight" type="number" min="0" step="0.5" placeholder="Contoh: 2.5">
+          <div class="setor-estimate"><span>Estimasi yang kamu terima</span><strong id="setorResult">Rp 0</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="setor-schedule">
+      <h2>Jadwal setor</h2>
+      <div class="setor-table-wrap">
+        <table><thead><tr><th>Hari</th><th>Jam</th><th>Lokasi</th></tr></thead><tbody>
+          <tr><td>Sabtu</td><td>08.00 – 11.00</td><td>Pos bank sampah RW</td></tr>
+          <tr><td>Rabu</td><td>16.00 – 18.00</td><td>Pos bank sampah RW</td></tr>
+        </tbody></table>
+      </div>
+      <small>Jadwal di atas hanya contoh. Ganti dengan jadwal bank sampah yang sebenarnya.</small>
+    </section>
+  </div>
+</main>
+
+<section class="setor-help">
+  <div class="container d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <h2>Masih bingung soal jenis sampah?</h2>
+    <a href="https://wa.me/6280000000000" target="_blank" rel="noopener" class="setor-whatsapp"><i class="bi bi-whatsapp"></i> Tanya via WhatsApp</a>
+  </div>
+</section>
+
+<footer class="cb-site-footer w-100">
+  <div class="container-fluid px-4 px-lg-5 py-5">
+    <div class="row g-4 g-lg-5">
+      <div class="col-12 col-md-6 col-xl-4">
+        <a class="cb-brand cb-brand-footer" href="index.html">CityBin</a>
+        <p class="cb-footer-text">Konsep rancangan pengelolaan kota berkelanjutan melalui partisipasi warga.</p>
+      </div>
+      <div class="col-6 col-md-3 col-xl-2 offset-xl-2"><h2 class="cb-footer-heading">Isu Kota</h2><ul class="cb-footer-links"><li><a href="IsuKota.html">Public Space</a></li><li><a href="IsuKota.html">Transport</a></li><li><a href="IsuKota.html">Settlement</a></li></ul></div>
+      <div class="col-6 col-md-3 col-xl-2"><h2 class="cb-footer-heading">Komunitas</h2><ul class="cb-footer-links"><li><a href="Kegiatan.html">Activities</a></li><li><a href="index.html#feedback">Feedback</a></li><li><a href="Komunitas.html">Komunitas</a></li></ul></div>
+    </div>
+    <div class="cb-footer-bottom"><p>© 2026 Konsep SDG 11. All rights reserved.</p><div class="cb-footer-legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function () {
+  var type = document.getElementById('setorType');
+  var weight = document.getElementById('setorWeight');
+  var result = document.getElementById('setorResult');
+  function calculate() {
+    var kg = Number(weight.value);
+    var rate = Number(type.value);
+    var value = isFinite(kg) && kg > 0 ? kg * rate : 0;
+    result.textContent = 'Rp ' + value.toLocaleString('id-ID');
+  }
+  type.addEventListener('change', calculate);
+  weight.addEventListener('input', calculate);
+})();
+</script>
 </body>
 </html>
