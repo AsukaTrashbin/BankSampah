@@ -33,8 +33,7 @@ Sitemap: <img width="872" height="488" alt="SiteMap" src="https://github.com/use
 BankSampah/
 ├── Assets/
 │   └── img/                 # Gambar dan logo
-├── CSS/
-│   └── style.css            # Stylesheet utama
+├── style.css                # Stylesheet utama
 ├── Data/                    # Data JSON
 ├── JavaScript/              # Script aplikasi
 ├── index.html
