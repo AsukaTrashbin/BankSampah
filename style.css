@@ -1092,6 +1092,7 @@ body {
 }
 
 /* Waste value calculator popup */
+/* Tombol pembuka kalkulator pada bagian feedback. */
 .cb-feedback-calculator {
   display: flex;
   align-items: center;
@@ -1132,6 +1133,7 @@ body {
   outline-offset: 3px;
 }
 
+/* Modal, pilihan kategori, dan field untuk jumlah serta berat sampah. */
 .cb-calc-modal .modal-content {
   overflow: hidden;
   border: 0;
@@ -1302,6 +1304,7 @@ body {
   box-shadow: none;
 }
 
+/* Tombol +/− untuk menyesuaikan berat total dengan cepat. */
 .cb-calc-stepper {
   display: grid;
   width: 3rem;
@@ -1372,6 +1375,7 @@ body {
   background: var(--cb-paper-mint);
 }
 
+/* Ringkasan tarif per kg dan estimasi total setelah form dihitung. */
 .cb-calculator-result > span {
   color: var(--cb-body-ink);
   font-size: 0.8rem;

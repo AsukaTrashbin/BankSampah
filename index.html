@@ -682,6 +682,7 @@
           Tarif simulasi (sama untuk semua jenis): <strong>Rp 2.000/kg</strong>
         </p>
         <form class="cb-calculator-card" id="wasteCalcForm" novalidate>
+          <!-- Pengguna memilih satu kategori sampah sebelum memasukkan jumlah dan berat. -->
           <fieldset class="cb-waste-type-fieldset">
             <legend class="form-label cb-field-label">Jenis sampah</legend>
             <div class="cb-waste-type-grid">
@@ -713,6 +714,7 @@
             <small class="cb-calc-help" id="wasteTypeHelp">Pilih Organik, Anorganik, atau B3 (Bahan Berbahaya dan Beracun).</small>
           </fieldset>
 
+          <!-- Jumlah adalah banyaknya item; berat adalah berat total semua item dalam kg. -->
           <label for="wasteQuantity" class="form-label cb-field-label">Jumlah sampah</label>
           <div class="cb-calc-input">
             <input type="number" class="form-control" id="wasteQuantity" name="quantity"
@@ -740,10 +742,12 @@
           <small class="cb-calc-help" id="wasteWeightHelp">Masukkan berat total dalam kilogram, atau gunakan tombol +/− untuk menambah atau mengurangi 0,5 kg.</small>
           <p class="cb-calculator-error d-none" id="wasteCalcError" role="alert"></p>
 
+          <!-- Perhitungan baru dijalankan saat form dikirim melalui tombol ini. -->
           <button type="submit" class="btn cb-btn cb-btn-forest w-100">
             Hitung estimasi <i class="bi bi-calculator" aria-hidden="true"></i>
           </button>
 
+          <!-- Hasil menampilkan tarif per kg dan total estimasi berdasarkan berat. -->
           <div class="cb-calculator-result" aria-live="polite">
             <div class="cb-calc-unit-price">
               <span>Harga satuan simulasi</span>

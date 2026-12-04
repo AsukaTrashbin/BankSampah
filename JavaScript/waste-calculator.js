@@ -1,8 +1,11 @@
 (function () {
   'use strict';
 
+  // Tarif simulasi per kilogram dan perubahan berat pada tombol tambah/kurang.
   var RATE_PER_KG = 2000;
   var WEIGHT_INCREMENT = 0.5;
+
+  // Ambil elemen form yang akan dipakai untuk input, validasi, dan hasil.
   var form = document.getElementById('wasteCalcForm');
   var quantityInput = document.getElementById('wasteQuantity');
   var weightInput = document.getElementById('wasteWeight');
@@ -15,10 +18,12 @@
   var error = document.getElementById('wasteCalcError');
   var b3Note = document.getElementById('wasteB3Note');
 
+  // Hentikan inisialisasi jika kalkulator tidak tersedia di halaman ini.
   if (!form || !quantityInput || !weightInput || !categoryInputs.length || !rateOutput || !valueOutput || !note || !error || !b3Note) {
     return;
   }
 
+  // Format harga dan angka agar mengikuti penulisan lokal Indonesia.
   var currencyFormatter = new Intl.NumberFormat('id-ID', {
     style: 'currency',
     currency: 'IDR',
@@ -31,6 +36,7 @@
     maximumFractionDigits: 0
   });
 
+  // Tampilkan pesan dan tandai field yang belum valid.
   function showError(message, invalidField) {
     error.textContent = message;
     error.classList.toggle('d-none', !message);
@@ -55,6 +61,7 @@
     });
   }
 
+  // Hapus hasil lama agar perubahan input tidak menampilkan estimasi kedaluwarsa.
   function clearEstimate() {
     rateOutput.textContent = '—';
     valueOutput.textContent = '—';
@@ -62,6 +69,7 @@
     showError('', '');
   }
 
+  // Validasi input, lalu hitung total dari berat total dikali tarif per kg.
   function calculateEstimate() {
     var selectedType = form.querySelector('input[name="wasteType"]:checked');
     var rawQuantity = quantityInput.value.trim();
@@ -119,6 +127,7 @@
       weightFormatter.format(weight) + ' kg × Rp 2.000/kg';
   }
 
+  // Perubahan input mengosongkan hasil; pengguna perlu menekan tombol hitung lagi.
   quantityInput.addEventListener('input', function () {
     clearEstimate();
   });
@@ -127,6 +136,7 @@
     clearEstimate();
   });
 
+  // Sesuaikan berat dalam langkah 0,5 kg dan cegah nilainya menjadi negatif.
   function adjustWeight(amount) {
     var currentWeight = Number(weightInput.value);
     if (!isFinite(currentWeight)) {
