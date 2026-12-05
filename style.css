@@ -2879,6 +2879,21 @@ html {
   box-shadow: 9px 9px 0 #d5dcfa;
   transform: translateY(-3px);
 }
+.kt-card-category { margin-bottom: .7rem; color: #4d6355; font-size: .72rem; font-weight: 700; }
+.kt-card h3 { margin: 0 0 .65rem; color: #194a38; font-size: 1.23rem; font-weight: 800; }
+.kt-card p { margin: 0 0 .8rem; color: #647068; font-size: .8rem; line-height: 1.55; }
+.kt-card time { color: #56625b; font-size: .72rem; }
+.kt-card small { margin: .3rem 0 1rem; color: #194a38; font-size: .72rem; font-weight: 700; }
+.kt-card:hover .kt-card-category,
+.kt-card:hover p,
+.kt-card:hover time,
+.kt-card:focus-within .kt-card-category,
+.kt-card:focus-within p,
+.kt-card:focus-within time { color: #dcf4df; }
+.kt-card:hover h3,
+.kt-card:hover small,
+.kt-card:focus-within h3,
+.kt-card:focus-within small { color: #c4f0c9; }
 .kt-card-cat { margin: 0 0 0.9rem; color: #3b4a40; font-size: 0.7rem; font-weight: 700; }
 .kt-card-title { margin: 0 0 0.9rem; color: var(--cb-forest); font-size: 1.3rem; font-weight: 800; }
 .kt-card-text { margin: 0 0 1rem; color: var(--cb-body-ink); font-size: 0.8rem; line-height: 1.65; }
