@@ -24,8 +24,7 @@ Dari sisi partisipasi publik, jumlah bank sampah di Indonesia baru mencapai 24.8
 1. Menambahkan input nama dan status kita sebagai pelajar/mahasiswa ke dalam kolom feedback agar bisa berkomentar
 2. Kalkulator Estimasi Nilai Sampah (pengguna memilih jenis sampah, memasukkan jumlah item dan berat total dalam kilogram, lalu website menampilkan estimasi nilai ekonomis.)
 
-Sitemap: <img width="1092" height="488" alt="Untitled Diagram drawio (12)" src="https://github.com/user-attachments/assets/b85bfc36-2e74-4f0f-abb2-578e373eefd0" />
-
+Sitemap: <img width="1102" height="488" alt="Untitled Diagram drawio (13)" src="https://github.com/user-attachments/assets/c0ced359-e1d1-4da0-b209-c240e976dafa" />
 
 **Struktur Project**
 
@@ -37,7 +36,11 @@ BankSampah/
 ├── Data/                    # Data JSON
 ├── JavaScript/              # Script aplikasi
 ├── index.html
-├── login.html
+├── IsuKota.html
+├── Kegiatan.html
+├── Komunitas.html
+├── reset-password.html
+├── SetorSampah.html
 └── signup.html
 ```
 
