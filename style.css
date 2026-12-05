@@ -2875,8 +2875,8 @@ html {
 .kt-card:hover,
 .kt-card:focus-within {
   border-color: #145b3a;
-  background: #145b3a;
-  box-shadow: 9px 9px 0 #d5dcfa;
+  background: #3b425a;
+  box-shadow: 9px 9px 0 #dcfad5;
   transform: translateY(-3px);
 }
 .kt-card-category { margin-bottom: .7rem; color: #4d6355; font-size: .72rem; font-weight: 700; }
