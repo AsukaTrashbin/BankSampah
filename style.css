@@ -2872,6 +2872,13 @@ html {
   object-fit: cover;
   background: #cfe3d2;
 }
+.kt-card:hover,
+.kt-card:focus-within {
+  border-color: #145b3a;
+  background: #145b3a;
+  box-shadow: 9px 9px 0 #d5dcfa;
+  transform: translateY(-3px);
+}
 .kt-card-cat { margin: 0 0 0.9rem; color: #3b4a40; font-size: 0.7rem; font-weight: 700; }
 .kt-card-title { margin: 0 0 0.9rem; color: var(--cb-forest); font-size: 1.3rem; font-weight: 800; }
 .kt-card-text { margin: 0 0 1rem; color: var(--cb-body-ink); font-size: 0.8rem; line-height: 1.65; }
