@@ -116,7 +116,7 @@
         </article>
       </div>
 
-      <div class="col-12 col-md-6 col-lg-4" data-category="lingkungan" data-region="yogyakarta">
+      <div class="col-12 col-md-6 col-lg-4" data-category="siaga-bencana" data-region="yogyakarta">
         <article class="kt-card">
           <img class="kt-card-img" src="Assets/img/Warga Sirkular.png"
                alt="Warga memilah sampah di meja bank sampah" loading="lazy">
@@ -260,6 +260,54 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+<script>
+  const ktSearchForm = document.getElementById("ktSearchForm");
+  const ktSearch = document.getElementById("ktSearch");
+  const ktRegion = document.getElementById("ktRegion");
+  const ktChips = document.getElementById("ktChips");
+  const ktCards = document.querySelectorAll("#ktCards > [data-category]");
+  const ktEmpty = document.getElementById("ktEmpty");
+  let activeCategory = "all";
+
+  function filterCommunities() {
+    const query = ktSearch.value.trim().toLocaleLowerCase("id");
+    const region = ktRegion.value;
+    let visibleCount = 0;
+
+    ktCards.forEach((card) => {
+      const matchesCategory =
+        activeCategory === "all" || card.dataset.category === activeCategory;
+      const matchesRegion = !region || card.dataset.region === region;
+      const matchesQuery = card.textContent.toLocaleLowerCase("id").includes(query);
+      const isVisible = matchesCategory && matchesRegion && matchesQuery;
+
+      card.hidden = !isVisible;
+      if (isVisible) visibleCount += 1;
+    });
+
+    ktEmpty.hidden = visibleCount > 0;
+  }
+
+  ktSearchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    filterCommunities();
+  });
+  ktSearch.addEventListener("input", filterCommunities);
+  ktRegion.addEventListener("change", filterCommunities);
+
+  ktChips.addEventListener("click", (event) => {
+    const chip = event.target.closest("[data-filter]");
+    if (!chip) return;
+
+    activeCategory = chip.dataset.filter;
+    ktChips.querySelectorAll("[data-filter]").forEach((item) => {
+      const isActive = item === chip;
+      item.classList.toggle("is-active", isActive);
+      item.setAttribute("aria-pressed", String(isActive));
+    });
+    filterCommunities();
+  });
 </script>
 </body>
 </html>
